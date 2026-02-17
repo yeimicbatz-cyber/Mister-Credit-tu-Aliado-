@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MISTER CREDIT | Créditos Inteligentes</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Poppins',sans-serif;background:#f4f7fb;color:#333;}
+.hero{
+height:100vh;
+background:linear-gradient(rgba(10,31,68,0.7),rgba(176,0,0,0.6)),
+url('https://images.unsplash.com/photo-1454165804606-c3d57bc86b40');
+background-size:cover;background-position:center;
+display:flex;align-items:center;justify-content:center;text-align:center;color:white;padding:20px;
+}
+.hero h1{font-size:55px;font-weight:700;letter-spacing:3px;}
+.hero p{margin-top:20px;font-size:20px;opacity:.95;}
+.hero button{margin-top:30px;padding:15px 30px;border:none;border-radius:30px;background:linear-gradient(135deg,#b00000,#ff1744);color:white;font-weight:600;font-size:16px;cursor:pointer;transition:.3s;}
+.hero button:hover{transform:translateY(-4px);box-shadow:0 15px 30px rgba(255,23,68,.4);}
+.section{max-width:1100px;margin:80px auto;padding:20px;}
+.card{background:white;padding:35px;border-radius:20px;box-shadow:0 20px 50px rgba(0,0,0,.1);margin-bottom:40px;border-top:5px solid #b00000;}
+.card p{font-size:16px;color:#444;margin-bottom:15px;line-height:1.7;}
+h2{color:#b00000;margin-bottom:20px;}
+.valores{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;margin-top:20px;}
+.valor-item{background:#f4f7fb;padding:20px;border-radius:15px;text-align:center;font-weight:600;color:#0a1f44;box-shadow:0 10px 25px rgba(0,0,0,.05);transition:.3s;}
+.valor-item:hover{transform:translateY(-5px);background:#ffe5e5;color:#b00000;}
+input, select{width:100%;padding:15px;margin-bottom:15px;border-radius:12px;border:1px solid #ddd;font-size:15px;transition:.3s;}
+input:focus, select:focus{border-color:#b00000;box-shadow:0 0 15px rgba(176,0,0,.2);outline:none;}
+button{width:100%;padding:15px;border:none;border-radius:12px;background:linear-gradient(135deg,#0a1f44,#b00000);color:white;font-weight:600;font-size:16px;cursor:pointer;transition:.3s;}
+button:hover{transform:translateY(-3px);box-shadow:0 15px 30px rgba(176,0,0,.3);}
+.resultado{margin-top:15px;font-size:18px;font-weight:700;color:#b00000;opacity:0;transition:.4s;}
+footer{background:linear-gradient(135deg,#0a1f44,#b00000);color:white;text-align:center;padding:30px;margin-top:50px;}
+</style>
+</head>
+<body>
+
+<section class="hero">
+<div>
+<h1>MISTER CREDIT</h1>
+<p>Apoyamos tus proyectos con responsabilidad y compromiso.</p>
+<button onclick="scrollToContent()">Solicita tu Crédito</button>
+</div>
+</section>
+
+<div class="section">
+<div class="card">
+<h2>¿Quiénes Somos?</h2>
+<p>
+MISTER CREDIT es una institución financiera enfocada en ofrecer soluciones de crédito responsables y seguras, diseñadas para acompañar el crecimiento económico de personas y empresas.
+</p>
+<p>
+Nace como evolución de la financiera interna de Corporación Canella, grupo empresarial con amplia trayectoria en Guatemala. Esta base permitió establecer procesos sólidos, confiables y alineados con estándares corporativos.
+</p>
+<p>
+Opera como entidad independiente con identidad propia, centrada en brindar transparencia, análisis responsable y acompañamiento cercano en cada solicitud de crédito.
+</p>
+<p>
+El propósito principal es ofrecer acceso a financiamiento claro, seguro y confiable, fomentando oportunidades y relaciones a largo plazo basadas en confianza y cumplimiento.
+</p>
+</div>
+
+<div class="card">
+<h2>Nuestra Misión</h2>
+<p>
+Brindar soluciones financieras accesibles, confiables y responsables que impulsen proyectos personales y empresariales, promoviendo crecimiento sostenible y estabilidad económica.
+</p>
+</div>
+
+<div class="card">
+<h2>Nuestra Visión</h2>
+<p>
+Consolidarse como institución financiera líder en Guatemala, reconocida por solidez, innovación y compromiso con el desarrollo económico del país.
+</p>
+</div>
+
+<div class="card">
+<h2>Nuestros Valores</h2>
+<div class="valores">
+<div class="valor-item">Integridad</div>
+<div class="valor-item">Responsabilidad</div>
+<div class="valor-item">Transparencia</div>
+<div class="valor-item">Compromiso</div>
+<div class="valor-item">Excelencia en el servicio</div>
+</div>
+</div>
+</div>
+
+<div class="section" id="contenido">
+<div class="card">
+<h2>Simulador de Cuota</h2>
+<input type="number" id="monto" placeholder="Ingrese el monto en quetzales (Q)">
+<select id="plazo">
+<option value="12">12 meses</option>
+<option value="24">24 meses</option>
+<option value="36">36 meses</option>
+<option value="48">48 meses</option>
+</select>
+<button onclick="calcularCuota()">Calcular Cuota</button>
+<div class="resultado" id="resultado"></div>
+<p style="font-size:13px;opacity:.7;">*Tasa referencial del 2.75% mensual. Sujeto a evaluación crediticia.</p>
+</div>
+
+<div class="card">
+<h2>Solicita tu Crédito</h2>
+<input type="text" id="nombre" placeholder="Nombre">
+<input type="text" id="apellido" placeholder="Apellidos">
+<input type="text" id="dpi" placeholder="DPI (13 dígitos)">
+<select id="producto">
+<option value="">Seleccione un producto</option>
+<option value="Motocicleta YAMAHA">Motocicleta YAMAHA</option>
+<option value="Motocicleta AVANTI">Motocicleta AVANTI</option>
+<option value="Maquinaria Pesada HYUNDAI">Maquinaria Pesada HYUNDAI</option>
+<option value="Maquinaria Pesada NEW HOLLAND">Maquinaria Pesada NEW HOLLAND</option>
+<option value="Maquinaria Agrícola MASSEY FERGUSON">Maquinaria Agrícola MASSEY FERGUSON</option>
+<option value="Drones">Drones</option>
+<option value="Auto DFSK">Auto DFSK</option>
+<option value="Auto ISUZU">Auto ISUZU</option>
+</select>
+<button onclick="enviarWhatsApp()">Enviar Solicitud</button>
+</div>
+</div>
+
+<footer>
+© 2026 MISTER CREDIT | Créditos Inteligentes
+</footer>
+
+<script>
+function scrollToContent(){document.getElementById("contenido").scrollIntoView({behavior:"smooth"});}
+document.getElementById("dpi").addEventListener("input", function(){this.value=this.value.replace(/[^0-9]/g,'');});
+
+function calcularCuota(){
+let monto=parseFloat(document.getElementById("monto").value);
+let plazo=parseInt(document.getElementById("plazo").value);
+if(isNaN(monto)||monto<=0){alert("Ingrese monto válido"); return;}
+let tasaMensual = 0.0275;
+let cuota = (monto * tasaMensual) / (1 - Math.pow(1 + tasaMensual, -plazo));
+let resultado=document.getElementById("resultado");
+resultado.style.opacity=1;
+resultado.innerHTML="Cuota aproximada mensual: Q "+cuota.toFixed(2);
+}
+
+// WhatsApp según producto
+function enviarWhatsApp(){
+let nombre=document.getElementById("nombre").value.trim();
+let apellido=document.getElementById("apellido").value.trim();
+let dpi=document.getElementById("dpi").value.trim();
+let producto=document.getElementById("producto").value;
+
+if(nombre===""||apellido===""||dpi===""||producto===""){alert("Complete todos los campos"); return;}
+if(dpi.length!==13){alert("El DPI debe tener exactamente 13 dígitos"); return;}
+
+let mensaje="Buen día, mi nombre es "+nombre+" "+apellido+
+" y estoy interesado/a en un crédito para "+producto+
+". Mi DPI es "+dpi+". Agradecería información sobre requisitos y pasos a seguir.";
+
+// Definición de números según producto
+let numeros=[];
+if(producto.includes("Motocicleta")){numeros=["50235699304","50255627336"];}
+else{numeros=["50244774535"];}
+
+// Abrir WhatsApp para cada número
+numeros.forEach(function(numero){
+window.open("https://wa.me/"+numero+"?text="+encodeURIComponent(mensaje),'_blank');
+});
+}
+</script>
+
+</body>
+</html>
